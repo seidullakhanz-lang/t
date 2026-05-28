@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Т ӘРПІ ӘЛЕМІ ✨</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+body{
+    margin:0;
+    font-family:"Comic Sans MS",sans-serif;
+    background:linear-gradient(to bottom,#87CEEB,#EFFFFF);
+    overflow-x:hidden;
+    text-align:center;
+}
+
+/* ================= АСПАН ================= */
+
+.sun{
+    position:absolute;
+    top:20px;
+    right:30px;
+    font-size:90px;
+    animation:spin 12s linear infinite;
+}
+
+@keyframes spin{
+    from{transform:rotate(0deg);}
+    to{transform:rotate(360deg);}
+}
+
+.cloud{
+    position:absolute;
+    width:160px;
+    opacity:0.9;
+    animation:cloudMove linear infinite;
+}
+
+.cloud1{
+    top:50px;
+    left:-250px;
+    animation-duration:25s;
+}
+
+.cloud2{
+    top:140px;
+    left:-350px;
+    animation-duration:35s;
+}
+
+@keyframes cloudMove{
+    from{transform:translateX(0);}
+    to{transform:translateX(1900px);}
+}
+
+/* ================= ЖЕР ================= */
+
+.ground{
+    position:fixed;
+    bottom:0;
+    width:100%;
+    height:140px;
+    background:#6BCB4F;
+    border-top:6px solid #3E8E41;
+}
+
+/* ================= КЕЙІПКЕР ================= */
+
+#hero{
+    position:fixed;
+    bottom:130px;
+    left:20px;
+    width:120px;
+    transition:left 0.8s;
+    z-index:999;
+    animation:bounce 1.5s infinite;
+}
+
+@keyframes bounce{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-12px);}
+    100%{transform:translateY(0);}
+}
+
+/* ================= КОНТЕЙНЕР ================= */
+
+.container{
+    width:92%;
+    max-width:1100px;
+    margin:90px auto 180px;
+    background:white;
+    border-radius:30px;
+    padding:25px;
+    box-shadow:0 0 25px rgba(0,0,0,0.2);
+}
+
+h1{
+    color:#ff4d6d;
+    font-size:50px;
+}
+
+/* ================= ҰПАЙ ================= */
+
+#scoreBoard{
+    font-size:30px;
+    font-weight:bold;
+    margin:20px;
+}
+
+#timer{
+    font-size:28px;
+    color:#ff006e;
+    font-weight:bold;
+}
+
+/* ================= БӨЛІМ ================= */
+
+.section{
+    margin-top:50px;
+}
+
+h2{
+    color:#ff8800;
+    font-size:34px;
+}
+
+/* ================= КАРТОЧКАЛАР ================= */
+
+.card{
+    display:inline-block;
+    width:180px;
+    min-height:190px;
+    margin:15px;
+    padding:20px;
+    border-radius:25px;
+    background:#FFD166;
+    cursor:pointer;
+    transition:0.3s;
+    font-size:28px;
+    font-weight:bold;
+}
+
+.card:hover{
+    transform:scale(1.05);
+}
+
+.correct{
+    background:#4CAF50 !important;
+    color:white;
+    animation:jump 0.5s;
+}
+
+.wrong{
+    background:#EF476F !important;
+    color:white;
+    animation:shake 0.5s;
+}
+
+@keyframes jump{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-15px);}
+    100%{transform:translateY(0);}
+}
+
+@keyframes shake{
+    0%{transform:translateX(0);}
+    25%{transform:translateX(-8px);}
+    50%{transform:translateX(8px);}
+    75%{transform:translateX(-8px);}
+    100%{transform:translateX(0);}
+}
+
+/* ================= DRAG DROP ================= */
+
+.word{
+    display:inline-block;
+    padding:15px 20px;
+    background:#06D6A0;
+    color:white;
+    border-radius:15px;
+    margin:10px;
+    font-size:24px;
+    cursor:grab;
+}
+
+.drop{
+    display:inline-block;
+    width:170px;
+    height:170px;
+    margin:15px;
+    background:#FFE8A3;
+    border-radius:20px;
+    border:4px dashed #999;
+    font-size:70px;
+    padding-top:20px;
+}
+
+/* ================= BUTTON ================= */
+
+.wordBtn{
+    background:#ff4d6d;
+    color:white;
+    border:none;
+    padding:18px 28px;
+    border-radius:20px;
+    margin:10px;
+    font-size:24px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.wordBtn:hover{
+    transform:scale(1.05);
+}
+
+/* ================= ЖҰЛДЫЗ ================= */
+
+.star{
+    position:fixed;
+    top:-50px;
+    font-size:35px;
+    animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+    from{
+        transform:translateY(0) rotate(0deg);
+    }
+    to{
+        transform:translateY(110vh) rotate(360deg);
+    }
+}
+
+/* ================= МОНЕТА ================= */
+
+.coin{
+    position:fixed;
+    top:-50px;
+    font-size:35px;
+    animation:coinFall 3s linear forwards;
+}
+
+@keyframes coinFall{
+    from{
+        transform:translateY(0);
+    }
+    to{
+        transform:translateY(110vh);
+    }
+}
+
+/* ================= САЛЮТ ================= */
+
+.fire{
+    position:fixed;
+    width:12px;
+    height:12px;
+    border-radius:50%;
+    animation:explode 1.2s ease-out forwards;
+}
+
+@keyframes explode{
+    from{
+        transform:translate(0,0);
+        opacity:1;
+    }
+    to{
+        transform:translate(var(--x),var(--y));
+        opacity:0;
+    }
+}
+
+/* ================= ЖЕҢІС ================= */
+
+#win{
+    display:none;
+    font-size:55px;
+    color:#4CAF50;
+    margin-top:30px;
+    font-weight:bold;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:700px){
+
+    .card{
+        width:140px;
+        min-height:150px;
+        font-size:22px;
+    }
+
+    .drop{
+        width:130px;
+        height:130px;
+        font-size:55px;
+    }
+
+    h1{
+        font-size:36px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sun">☀️</div>
+
+<img class="cloud cloud1"
+src="https://cdn-icons-png.flaticon.com/512/414/414927.png">
+
+<img class="cloud cloud2"
+src="https://cdn-icons-png.flaticon.com/512/414/414927.png">
+
+<!-- Т әрпі кейіпкер -->
+
+<img id="hero"
+src="https://cdn-icons-png.flaticon.com/512/3898/3898082.png">
+
+<div class="container">
+
+<h1>🎮 Т ӘРПІ ӘЛЕМІ ✨</h1>
+
+<div id="scoreBoard">
+🏆 Ұпай: <span id="score">0</span>
+</div>
+
+<div id="timer">
+⏰ Уақыт: <span id="time">60</span>
+</div>
+
+<!-- ================= 1 БӨЛІМ ================= -->
+
+<div class="section">
+
+<h2>1-БӨЛІМ: Т әрпінен басталатын сөзді тап</h2>
+
+<div class="card" data-correct="true">
+🐪<br>ТҮЙЕ
+</div>
+
+<div class="card" data-correct="true">
+🪥<br>ТІС ЩЕТКАСЫ
+</div>
+
+<div class="card" data-correct="true">
+🍽️<br>ТАБАҚ
+</div>
+
+<div class="card" data-correct="false">
+🍎<br>АЛМА
+</div>
+
+<div class="card" data-correct="false">
+🐟<br>БАЛЫҚ
+</div>
+
+<div class="card" data-correct="false">
+🚗<br>КӨЛІК
+</div>
+
+</div>
+
+<!-- ================= 2 БӨЛІМ ================= -->
+
+<div class="section">
+
+<h2>2-БӨЛІМ: Сөзді суретпен сәйкестендір</h2>
+
+<div>
+
+<div class="word" draggable="true" id="tarak">
+ТАРАҚ
+</div>
+
+<div class="word" draggable="true" id="dop">
+ДОП
+</div>
+
+<div class="word" draggable="true" id="tuye">
+ТҮЙЕ
+</div>
+
+<div class="word" draggable="true" id="tabak">
+ТАБАҚ
+</div>
+
+</div>
+
+<div>
+
+<div class="drop" data-match="tarak">
+🪮
+</div>
+
+<div class="drop" data-match="dop">
+⚽
+</div>
+
+<div class="drop" data-match="tuye">
+🐪
+</div>
+
+<div class="drop" data-match="tabak">
+🍽️
+</div>
+
+</div>
+
+</div>
+
+<!-- ================= 3 БӨЛІМ ================= -->
+
+<div class="section">
+
+<h2>3-БӨЛІМ: Т әрпінен басталатын сөздерді таңда</h2>
+
+<button class="wordBtn" data-correct="true">
+ТОРТ 🎂
+</button>
+
+<button class="wordBtn" data-correct="false">
+АЛМА 🍎
+</button>
+
+<button class="wordBtn" data-correct="true">
+ТҮЛКІ 🦊
+</button>
+
+<button class="wordBtn" data-correct="false">
+БАЛЫҚ 🐟
+</button>
+
+<button class="wordBtn" data-correct="true">
+ТЕРЕК 🌳
+</button>
+
+<button class="wordBtn" data-correct="false">
+ҚОЯН 🐰
+</button>
+
+</div>
+
+<div id="win">
+🎉 Сен Т әрпінің чемпионысың! 🏆
+</div>
+
+</div>
+
+<div class="ground"></div>
+
+<!-- AUDIO -->
+
+<audio id="correctSound">
+<source src="https://assets.mixkit.co/active_storage/sfx/2000/2000-preview.mp3">
+</audio>
+
+<audio id="wrongSound">
+<source src="https://assets.mixkit.co/active_storage/sfx/2955/2955-preview.mp3">
+</audio>
+
+<script>
+
+/* ================= VARIABLES ================= */
+
+let score = 0;
+let completed = 0;
+
+const hero =
+document.getElementById("hero");
+
+/* ================= TIMER ================= */
+
+let time = 60;
+
+setInterval(()=>{
+
+    if(time > 0){
+
+        time--;
+
+        document.getElementById("time").innerHTML = time;
+
+    }
+
+},1000);
+
+/* ================= SCORE ================= */
+
+function addScore(){
+
+    score += 10;
+
+    document.getElementById("score").innerHTML = score;
+
+    moveHero();
+
+    stars();
+
+    coins();
+
+}
+
+/* ================= MOVE ================= */
+
+function moveHero(){
+
+    let current =
+    parseInt(window.getComputedStyle(hero).left);
+
+    hero.style.left =
+    (current + 90) + "px";
+
+}
+
+/* ================= STARS ================= */
+
+function stars(){
+
+    for(let i=0;i<15;i++){
+
+        let star =
+        document.createElement("div");
+
+        star.classList.add("star");
+
+        star.innerHTML = "⭐";
+
+        star.style.left =
+        Math.random()*100 + "vw";
+
+        document.body.appendChild(star);
+
+        setTimeout(()=>{
+
+            star.remove();
+
+        },3000);
+
+    }
+
+}
+
+/* ================= COINS ================= */
+
+function coins(){
+
+    for(let i=0;i<10;i++){
+
+        let coin =
+        document.createElement("div");
+
+        coin.classList.add("coin");
+
+        coin.innerHTML = "🪙";
+
+        coin.style.left =
+        Math.random()*100 + "vw";
+
+        document.body.appendChild(coin);
+
+        setTimeout(()=>{
+
+            coin.remove();
+
+        },3000);
+
+    }
+
+}
+
+/* ================= 1 БӨЛІМ ================= */
+
+const cards =
+document.querySelectorAll(".card");
+
+cards.forEach(card=>{
+
+    card.addEventListener("click",()=>{
+
+        if(card.dataset.correct === "true"){
+
+            if(!card.classList.contains("correct")){
+
+                card.classList.add("correct");
+
+                document.getElementById("correctSound").play();
+
+                addScore();
+
+                completed++;
+
+                checkWin();
+
+            }
+
+        }
+
+        else{
+
+            card.classList.add("wrong");
+
+            document.getElementById("wrongSound").play();
+
+            setTimeout(()=>{
+
+                card.classList.remove("wrong");
+
+            },1000);
+
+        }
+
+    });
+
+});
+
+/* ================= DRAG DROP ================= */
+
+const words =
+document.querySelectorAll(".word");
+
+words.forEach(word=>{
+
+    word.addEventListener("dragstart",dragStart);
+
+});
+
+function dragStart(e){
+
+    e.dataTransfer.setData("text",
+    e.target.id);
+
+}
+
+const drops =
+document.querySelectorAll(".drop");
+
+drops.forEach(drop=>{
+
+    drop.addEventListener("dragover",e=>{
+
+        e.preventDefault();
+
+    });
+
+    drop.addEventListener("drop",dropWord);
+
+});
+
+function dropWord(e){
+
+    e.preventDefault();
+
+    const id =
+    e.dataTransfer.getData("text");
+
+    if(id === e.target.dataset.match){
+
+        e.target.style.background =
+        "#4CAF50";
+
+        e.target.innerHTML += " ✅";
+
+        addScore();
+
+        completed++;
+
+        checkWin();
+
+    }
+
+    else{
+
+        e.target.style.background =
+        "#EF476F";
+
+        setTimeout(()=>{
+
+            e.target.style.background =
+            "#FFE8A3";
+
+        },1000);
+
+    }
+
+}
+
+/* ================= 3 БӨЛІМ ================= */
+
+const wordBtns =
+document.querySelectorAll(".wordBtn");
+
+wordBtns.forEach(btn=>{
+
+    btn.addEventListener("click",()=>{
+
+        if(btn.dataset.correct === "true"){
+
+            btn.style.background =
+            "#4CAF50";
+
+            addScore();
+
+            fireworks();
+
+            completed++;
+
+            checkWin();
+
+        }
+
+        else{
+
+            btn.style.background =
+            "#EF476F";
+
+            setTimeout(()=>{
+
+                btn.style.background =
+                "#ff4d6d";
+
+            },1000);
+
+        }
+
+    });
+
+});
+
+/* ================= FIREWORKS ================= */
+
+function fireworks(){
+
+    for(let i=0;i<10;i++){
+
+        setTimeout(()=>{
+
+            explode(
+                Math.random()*window.innerWidth,
+                Math.random()*window.innerHeight/2
+            );
+
+        },i*300);
+
+    }
+
+}
+
+function explode(x,y){
+
+    const colors =
+    ["red","yellow","blue",
+    "green","pink","orange"];
+
+    for(let i=0;i<35;i++){
+
+        let fire =
+        document.createElement("div");
+
+        fire.classList.add("fire");
+
+        fire.style.left = x + "px";
+        fire.style.top = y + "px";
+
+        fire.style.background =
+        colors[Math.floor(Math.random()*colors.length)];
+
+        fire.style.setProperty(
+            "--x",
+            (Math.random()-0.5)*400 + "px"
+        );
+
+        fire.style.setProperty(
+            "--y",
+            (Math.random()-0.5)*400 + "px"
+        );
+
+        document.body.appendChild(fire);
+
+        setTimeout(()=>{
+
+            fire.remove();
+
+        },1200);
+
+    }
+
+}
+
+/* ================= WIN ================= */
+
+function checkWin(){
+
+    if(completed >= 10){
+
+        document.getElementById("win").style.display =
+        "block";
+
+        fireworks();
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
